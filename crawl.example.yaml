@@ -1,0 +1,71 @@
+# crawl.yaml - Configuration for the crawl tool
+# Copy this file to crawl.yaml and customize as needed.
+
+seeds:
+  - "https://example.com"
+
+crawl:
+  max_depth: 3
+  max_pages: 1000
+  strategy: "bfs"               # "bfs" or "dfs"
+  stay_on_domain: true
+  allowed_domains: []
+  excluded_paths:
+    - "/admin/*"
+    - "/login"
+  follow_redirects: true
+  strip_query_params:
+    - "utm_source"
+    - "utm_medium"
+    - "utm_campaign"
+    - "ref"
+
+network:
+  user_agent: "CrawlBot/1.0"
+  concurrent_requests: 10
+  rate_limit: 2.0               # Requests per second per domain
+  request_timeout: 30
+  respect_robots_txt: true
+  retry_attempts: 3
+  retry_backoff: 2.0
+  proxy: null
+  headers: {}
+
+browser:
+  enabled: false
+  engine: "chromium"            # "chromium", "firefox", "webkit"
+  wait_for: "networkidle"       # "load", "domcontentloaded", "networkidle"
+  wait_timeout: 10
+  pool_size: 3
+  patterns: []                  # URL patterns requiring browser rendering
+
+extraction:
+  content: true
+  links: true
+  assets: false
+  tables: false
+  mirror: false
+  rules: []
+  # Example rule:
+  # - name: "product"
+  #   url_pattern: "*/products/*"
+  #   fields:
+  #     - name: "title"
+  #       selector: "h1.product-title"
+  #       type: "text"
+  #     - name: "price"
+  #       selector: "span.price"
+  #       type: "text"
+
+output:
+  directory: "./output"
+  formats:
+    - "json"
+  database: true
+  database_path: "./output/crawl.db"
+  mirror_directory: "./output/mirror"
+
+logging:
+  level: "INFO"
+  file: null
+  format: "text"                # "text" or "json"
